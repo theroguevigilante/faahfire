@@ -1,0 +1,21 @@
+--- a/share/waydroid-helper/waydroid_helper/controller/app/emulator_window.py
++++ b/share/waydroid-helper/waydroid_helper/controller/app/emulator_window.py
+@@ -195,6 +195,6 @@
+             .emulator-status { padding: 8px 14px; border-radius: 8px; }
+ 
+         """)
+-        self.set_resizable(False)
++        self.set_resizable(True)
+         remembered = self.preferences.get_int("emulator-window-width")
+         self._set_width(
+@@ -781,6 +781,8 @@
+         self.toolbar.widget.set_visible(not fullscreen or bool(self.profiles.edit))
+         self.exit_fullscreen.set_visible(fullscreen)
+-        if not fullscreen:
+-            self.set_resizable(False)
++        if fullscreen:
++            self.set_resizable(True)
++            self.viewport.set_size_request(-1, -1)
++        else:
+             self._set_width(self.windowed_width)
+         self._update_resize_handles()

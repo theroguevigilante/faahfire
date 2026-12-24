@@ -1,0 +1,14 @@
+--- a/share/waydroid-helper/waydroid_helper/controller/app/emulator_viewport.py
++++ b/share/waydroid-helper/waydroid_helper/controller/app/emulator_viewport.py
+@@ -11,10 +11,7 @@
+         # Keep the input canvas in the parent surface. GTK can pass the guest
+         # DMA-BUF to the desktop beneath it and handles composited fallback
+         # when the guest supplies several layers or a dialog covers the view.
+-        self.can_offload = (
+-            hasattr(Gtk, "GraphicsOffload")
+-            and is_wayland(self.get_display())
+-        )
++        self.can_offload = False
+         self.compositor = (
+             Gtk.GraphicsOffload.new(compositor)
+             if self.can_offload
