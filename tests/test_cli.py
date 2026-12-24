@@ -33,7 +33,7 @@ class TestCliSubprocess(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             result = run_cli(["--version"], Path(temp))
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertIn("ffmax-droid-setup 0.1.0", result.stdout)
+            self.assertIn("ffmax-droid-setup 1.0", result.stdout)
 
     def test_dry_run_no_wayland_no_writes(self):
         with tempfile.TemporaryDirectory() as temp:
