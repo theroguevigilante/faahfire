@@ -1,0 +1,23 @@
+# Old native-loader research / local scratch (not part of the Waydroid tool)
+/AGENTS.md
+/apk/
+/upstream/
+/runtime/
+/build*/
+/tools/
+/.venv/
+/pic-full-*
+/docs/*
+!/docs/FFMAX-DROID-SETUP.md
+
+# Proprietary game payloads and binaries
+*.apk
+*.xapk
+*.apks
+*.obb
+*.so
+
+# Editor / OS noise
+.DS_Store
+*.swp
+__pycache__/
